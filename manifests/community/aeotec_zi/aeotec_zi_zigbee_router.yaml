@@ -17,10 +17,10 @@ ota:
 
 sdk_extension:
   - id: router_status_led_button
-    vendor: nabucasa
+    vendor: tofurky
     version: 1.0.0
   - id: router_device_temperature
-    vendor: nabucasa
+    vendor: tofurky
     version: 1.0.0
 
 config_file:
@@ -49,10 +49,10 @@ add_components:
   - id: simple_button
     instance: [reset_button]
   - id: router_status_led_button
-    vendor: nabucasa
+    vendor: tofurky
     package: router_status_led_button
   - id: router_device_temperature
-    vendor: nabucasa
+    vendor: tofurky
     package: router_device_temperature
   - id: zigbee_identify
   - id: zigbee_on_off
