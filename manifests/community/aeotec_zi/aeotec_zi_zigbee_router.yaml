@@ -12,11 +12,14 @@ gbl:
 ota:
   manufacturer_id: 0x1310
   image_type: 0x0000
-  file_version: 0x00000013
+  file_version: 0x00000014
   header_string: "EBL Z3RangeExtender"
 
 sdk_extension:
   - id: router_status_led_button
+    vendor: nabucasa
+    version: 1.0.0
+  - id: router_device_temperature
     vendor: nabucasa
     version: 1.0.0
 
@@ -48,6 +51,9 @@ add_components:
   - id: router_status_led_button
     vendor: nabucasa
     package: router_status_led_button
+  - id: router_device_temperature
+    vendor: nabucasa
+    package: router_device_temperature
   - id: zigbee_identify
   - id: zigbee_on_off
   - id: zigbee_ota_bootload
@@ -97,9 +103,13 @@ c_defines:
   SL_SIMPLE_BUTTON_RESET_BUTTON_PORT: SL_GPIO_PORT_B
   SL_SIMPLE_BUTTON_RESET_BUTTON_PIN:  0
 
+  # Device temperature sensor (0x0002): report centidegrees for ZHA's /100 divisor
+  # (switch to 1 once zigpy/zha#787 lands to report ZCL whole degrees).
+  ROUTER_DEVICE_TEMP_SCALE: 100
+
   # Zigbee OTA Client & Storage matching stock Gecko Bootloader slot (0x62000..0xB4000)
-  SL_APPLICATION_VERSION: 19
+  SL_APPLICATION_VERSION: 20
   SL_ZIGBEE_AF_PLUGIN_OTA_CLIENT_POLICY_IMAGE_TYPE_ID: 0
-  SL_ZIGBEE_AF_PLUGIN_OTA_CLIENT_POLICY_FIRMWARE_VERSION: 19
+  SL_ZIGBEE_AF_PLUGIN_OTA_CLIENT_POLICY_FIRMWARE_VERSION: 20
   SL_ZIGBEE_AF_PLUGIN_OTA_STORAGE_SIMPLE_EEPROM_STORAGE_START: 401408
   SL_ZIGBEE_AF_PLUGIN_OTA_STORAGE_SIMPLE_EEPROM_STORAGE_END: 737280

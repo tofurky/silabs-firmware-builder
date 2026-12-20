@@ -1,0 +1,26 @@
+id: router_device_temperature
+label: Router Device Temperature Sensor
+package: custom
+description: >
+  Periodically reads the EFR32 EMU internal die temperature sensor and
+  publishes it to the ZCL Device Temperature Configuration server cluster.
+category: Zigbee|Router
+quality: production
+source:
+  - path: src/router_device_temperature.c
+include:
+  - path: inc
+    file_list:
+    - path: router_device_temperature.h
+config_file:
+  - path: config/router_device_temperature_config.h
+    file_id: router_device_temperature_config
+provides:
+  - name: router_device_temperature
+requires:
+  - name: zigbee_zcl_framework_core
+template_contribution:
+  - name: zigbee_af_callback
+    value:
+      callback_type: event_init
+      function_name: router_device_temperature_init
