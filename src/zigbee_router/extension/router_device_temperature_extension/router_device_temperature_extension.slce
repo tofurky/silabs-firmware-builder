@@ -1,5 +1,5 @@
 id: router_device_temperature
-vendor: nabucasa
+vendor: tofurky
 version: "1.0.0"
 component_path:
   - path: "./"
