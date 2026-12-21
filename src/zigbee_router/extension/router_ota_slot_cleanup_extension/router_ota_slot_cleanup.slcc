@@ -1,0 +1,26 @@
+id: router_ota_slot_cleanup
+label: Router OTA Slot Cleanup
+package: custom
+description: >
+  Clears the OTA storage slot on boot whenever a complete image is left in
+  storage so subsequent OTA downloads start from a clean slot and avoid the
+  Silabs ota-client totalImageSize overwrite bug and reinstall boot-loops.
+category: Zigbee|Router
+quality: production
+source:
+  - path: src/router_ota_slot_cleanup.c
+include:
+  - path: inc
+    file_list:
+    - path: router_ota_slot_cleanup.h
+provides:
+  - name: router_ota_slot_cleanup
+requires:
+  - name: zigbee_ota_client
+  - name: zigbee_ota_storage_simple
+  - name: zigbee_ota_storage_simple_eeprom
+template_contribution:
+  - name: zigbee_af_callback
+    value:
+      callback_type: init_done
+      function_name: router_ota_slot_cleanup_init

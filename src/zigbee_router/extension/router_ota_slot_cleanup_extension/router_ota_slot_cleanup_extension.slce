@@ -1,0 +1,5 @@
+id: router_ota_slot_cleanup
+vendor: tofurky
+version: "1.0.0"
+component_path:
+  - path: "./"

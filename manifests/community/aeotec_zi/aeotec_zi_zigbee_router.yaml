@@ -22,6 +22,9 @@ sdk_extension:
   - id: router_device_temperature
     vendor: tofurky
     version: 1.0.0
+  - id: router_ota_slot_cleanup
+    vendor: tofurky
+    version: 1.0.0
 
 config_file:
   - path: config/zcl/zcl_config.zap
@@ -54,6 +57,9 @@ add_components:
   - id: router_device_temperature
     vendor: tofurky
     package: router_device_temperature
+  - id: router_ota_slot_cleanup
+    vendor: tofurky
+    package: router_ota_slot_cleanup
   - id: zigbee_identify
   - id: zigbee_on_off
   - id: zigbee_ota_bootload
